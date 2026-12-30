@@ -1,0 +1,57 @@
+[
+  {
+    "portal": "RE/MAX Paraguay",
+    "external_id": "RMX-101",
+    "url": "https://www.remax.com.py/propiedades/dpto-feel-villa-morra-101/?utm_source=ig#galeria",
+    "title": "Alquilo Dpto 2 Dorm Edificio Feel",
+    "property_type": "dpto",
+    "operation_type": "Alquiler",
+    "city": "asuncion",
+    "neighborhood": "villa morra",
+    "currency": "U$S",
+    "price": "850",
+    "area_m2": "90 m2",
+    "bedrooms": "2 dormitorios",
+    "bathrooms": 2
+  },
+  {
+    "portal": "infocasas",
+    "external_id": "IC-201",
+    "url": "https://www.infocasas.com.py/alquiler-dpto-2-dorm-feel-asuncion/201",
+    "title": "Departamento 2 Dormitorios en Edificio Feel",
+    "property_type": "Departamento",
+    "operation_type": "alquiler",
+    "neighborhood": "shopping del sol",
+    "currency": "Gs.",
+    "price": "6.180.000",
+    "area_m2": "86,5 m²",
+    "bedrooms": 2,
+    "bathrooms": 2
+  },
+  {
+    "portal": "infocasas",
+    "external_id": "IC-BAD-CURR-SWAP",
+    "url": "https://www.infocasas.com.py/alquiler-error-moneda/991",
+    "title": "Dpto con precio en guaranies etiquetado como USD",
+    "property_type": "Departamento",
+    "operation_type": "alquiler",
+    "city": "Asunción",
+    "neighborhood": "Villa Morra",
+    "currency": "USD",
+    "price": 5500000,
+    "area_m2": 80
+  },
+  {
+    "portal": "remax",
+    "external_id": "RMX-BAD-ZERO",
+    "url": "https://www.remax.com.py/propiedades/precio-cero-992",
+    "title": "Casa sin precio cargado",
+    "property_type": "Casa",
+    "operation_type": "venta",
+    "city": "Asunción",
+    "neighborhood": "Mburucuyá",
+    "currency": "PYG",
+    "price": 0,
+    "area_m2": 200
+  }
+]

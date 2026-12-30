@@ -4,6 +4,9 @@ Flask-SQLAlchemy==3.1.1
 Flask-Cors==4.0.1
 Werkzeug==3.0.3
 
+# Contratos de datos y validación estricta (Data Engineering Pipeline)
+pydantic>=2.7.0,<3.0.0
+
 # Driver PostgreSQL para conexión con Supabase en producción
 psycopg2-binary==2.9.9
 psycopg[binary]>=3.2.10

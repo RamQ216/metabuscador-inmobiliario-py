@@ -1,0 +1,50 @@
+# =============================================================================
+# WORKFLOW AUTOMATIZADO: INGESTA NOCTURNA, CONTRATOS PYDANTIC Y OBSERVABILIDAD
+# Ejecuta los scrapers, valida calidad de datos, guarda histórico de precios y
+# falla explícitamente (exit != 0) ante fallos silenciosos (fetched_count == 0
+# o 100% de registros rechazados en cuarentena).
+# =============================================================================
+name: Nightly Real Estate Data Pipeline
+
+on:
+  schedule:
+    # Todos los días a las 03:00 UTC (00:00 hora Paraguay)
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      allow_fallback:
+        description: 'Permitir lote de respaldo ante bloqueo anti-bot de IP cloud'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+jobs:
+  scrape-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11 con caché de pip
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Instalar dependencias del pipeline
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Ejecutar ingesta, validación de contratos y chequeos de observabilidad
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SCRAPER_ALLOW_FALLBACK: ${{ github.event.inputs.allow_fallback || vars.SCRAPER_ALLOW_FALLBACK || 'true' }}
+        run: |
+          python -m data_pipeline.runner --limit 25
